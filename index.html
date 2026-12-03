@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3F5FA">
 <title>Essen auf Rädern Fahrplan</title>
 <meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Fahrplan">
 <style>
 @font-face{font-family:'Outfit';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Outfit';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -25,15 +33,16 @@ h1,h2,h3,p{margin:0}
 :focus-visible{outline:3px solid var(--brand);outline-offset:3px}
 main:focus{outline:0}
 
-.demo{padding:12px 16px 0}
+.demo2{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:18px}
+.hi{font-size:20px;font-weight:500;color:var(--muted);padding:0 4px;margin-bottom:-6px}
 .demo-in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:flex-end}
 .demo p{font-size:14px;color:var(--muted)}
 .seg{display:flex;background:var(--soft);border-radius:999px;padding:4px;gap:2px}
-.seg button{white-space:nowrap;border:0;background:transparent;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;min-height:36px;color:var(--muted)}
+.seg button{white-space:nowrap;border:0;background:transparent;border-radius:999px;padding:8px 18px;font-size:16px;font-weight:500;min-height:44px;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink)}
 
 .app{max-width:540px;margin:0 auto}
-main{padding:22px 18px 132px;display:flex;flex-direction:column;gap:18px;animation:in .3s ease}
+main{padding:18px 18px 132px;display:flex;flex-direction:column;gap:18px;animation:in .3s ease}
 .hello{font-weight:600;font-size:clamp(30px,8.8vw,38px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
 .sub{color:var(--muted);font-size:18px;margin-top:2px}
 h2{font-size:18px;font-weight:500;color:var(--muted);margin:6px 4px -6px}
@@ -138,13 +147,13 @@ button.mc:active{transform:scale(.92)}
 .mc i{font-style:normal;font-size:13px;font-weight:600;line-height:1.1;letter-spacing:.02em;min-height:14px}
 .mc.ok{background:#D2EFDD;color:#0B4F36}
 .mc.gap{background:#C4500A;color:#fff}
-.mc.off{color:#8A93A5}
+.mc.off{color:#687286}
 .mc.off b{font-weight:400}
 .mc.me{box-shadow:inset 0 0 0 3.5px var(--brand)}
 .mc.gap.me{box-shadow:inset 0 0 0 3.5px var(--brand),inset 0 0 0 5.5px #fff}
 .mc.today{outline:3px solid var(--ink);outline-offset:2px}
 .mc.today b{font-weight:600}
-.mc.past{opacity:.5}
+.mc.gap::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:16px;color:var(--ink);padding:0 4px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend{justify-content:center}
@@ -203,8 +212,12 @@ nav .badge{background:#B4530F}
 .sheet h3{font-weight:600;font-size:28px;line-height:1.15;text-wrap:balance}
 .sheet p{font-size:19px}
 .toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(500px,calc(100% - 28px));background:var(--ink);color:#fff;border-radius:26px;padding:12px 18px 12px 12px;display:flex;gap:12px;align-items:center;font-weight:500;font-size:18px;z-index:30;box-shadow:0 16px 32px -14px rgba(27,35,51,.5);animation:pop .34s cubic-bezier(.2,1.4,.4,1)}
-.toast svg{flex:none;width:38px;height:38px}
-.toast path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .4s .15s ease forwards}
+.toast>svg{flex:none;width:38px;height:38px}
+.toast .lane{flex:none;width:76px;height:40px;border-radius:14px;background:#D8F0E3;overflow:hidden;display:grid;place-items:center}
+.toast .lane svg{width:64px;height:32px;animation:park 1s cubic-bezier(.16,.84,.3,1) both}
+.toast .lane .spin{animation:spin .33s linear 3}
+@keyframes park{from{transform:translateX(-80px)}}
+.toast>svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .4s .15s ease forwards}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .names{display:flex;flex-direction:column;gap:8px}
 .names .btn{justify-content:flex-start;font-size:19px;background:var(--surface);color:var(--ink);border-radius:24px;padding:8px 18px 8px 8px;min-height:64px}
@@ -235,13 +248,10 @@ nav .badge{background:#B4530F}
   .sheet::before{display:none}
 }
 @media (max-width:350px){.cal{padding:12px 8px 14px}.g7{gap:3px}.c{font-size:14px}.mc i{font-size:12px}.switch button{font-size:17px}main{padding-left:12px;padding-right:12px}.card{padding:14px}.hero{padding:18px 18px 16px}.scene{margin:6px -18px 0}.scene .van{width:124px;height:62px;left:16px}.scene .plate{right:14px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.toast path{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.toast>svg path{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
-<div class="demo"><div class="demo-in">
-  <div class="seg" id="demoRow"></div>
-</div></div>
 <div class="app">
   <main id="main" tabindex="-1"></main>
 </div>
@@ -333,8 +343,6 @@ function van(body,cls,win,stripe){return '<svg class="'+(cls||'van')+'" viewBox=
 const scene=(r,pl)=>{const R=ROUTES[r];return '<div class="scene"><svg class="hills" viewBox="0 0 390 96" preserveAspectRatio="none" aria-hidden="true"><circle cx="306" cy="18" r="13" fill="#FFD98A"/>'
  +'<path d="M0 96V64c50-28 100-32 150-12s84 18 128-8 78-20 112-4v56z" fill="'+R.h1+'"/><path d="M0 96V82c70-14 140-16 210-8s120 6 180-6v28z" fill="'+R.h2+'"/></svg>'
  +van('#fff','van','#8FBDE0',R.c)+pl+'</div>';};
-function driveBy(r){if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const d=document.createElement('div');d.className='pass';d.innerHTML=van(BRAND,'x');document.body.appendChild(d);d.addEventListener('animationend',()=>d.remove());}
 
 /* ---------- Ansichten ---------- */
 function segCardMine(s){
@@ -391,13 +399,13 @@ function monthGrid(m){
     const gaps=RK.filter(r=>!segAt(r,n).who), mine=RK.some(r=>segAt(r,n).who===S.me);
     h+='<button class="mc '+(gaps.length?'gap':'ok')+(mine?' me':'')+(n===TODAY?' today':'')+(n<TODAY?' past':'')+'" data-a="day" data-n="'+n+'" aria-label="'+DLONG[(n%7+7)%7]+' '+dm(n)+': '
       +(gaps.length?'Fahrer gesucht in '+gaps.map(r=>ROUTES[r].name).join(' und '):'alles besetzt')+(mine?', du fährst':'')+(n===TODAY?', heute':'')+'"><b>'+d+'</b></button>';}
-  return h+'</div></div><div class="legend" aria-hidden="true"><span><em style="background:#D2EFDD"></em>Besetzt</span><span><em style="background:#C4500A"></em>Fahrer gesucht</span><span><em style="box-shadow:inset 0 0 0 3.5px #1A5376"></em>Du fährst</span></div>';}
+  return h+'</div></div><div class="legend" aria-hidden="true"><span><em style="background:#D2EFDD"></em>Besetzt</span><span><em style="background:#C4500A"><i style="width:6px;height:6px;border-radius:50%;background:#fff;display:block"></i></em>Fahrer gesucht</span><span><em style="box-shadow:inset 0 0 0 3.5px #1A5376"></em>Du fährst</span></div>';}
 
 function vHeute(){
   const o=openSegs(), waiting=o.filter(s=>s.cands.length).length, mon=S.mon;
   const chev='<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>';
   const al=(n,txt)=>'<button class="alert" data-a="go" data-v="offen"><span class="bang">'+n+'</span><span class="mid">'+txt+'</span>'+chev+'</button>';
-  let h='<div class="solo"><h1 class="hello">Servus, '+esc(first(S.me))+'</h1>';
+  let h='<div class="solo"><h1 class="hi">Servus, '+esc(first(S.me))+'</h1>';
   if(isCoord()&&waiting) h+=al(waiting,(waiting===1?'Meldung wartet':'Meldungen warten')+' auf deine Freigabe');
   else if(o.length) h+=al(o.length,o.length===1?'Fahrer wird gesucht':'Fahrer werden gesucht');
   else h+='<div class="status"><span class="bang" style="color:#0B4F36">✓</span>Alle Dienste sind besetzt.</div>';
@@ -419,14 +427,15 @@ function vIch(){
      +'<button class="btn" data-a="copy">Einladungs-Link kopieren</button></div>'
      +'<div class="card"><form id="addForm" class="stack"><label class="field" for="newName">Neue Person aufnehmen<input id="newName" autocomplete="off" placeholder="Vorname Nachname"></label><button class="btn ghost" type="submit">Hinzufügen</button></form></div></div>'
      +'<h2>Alle im Team</h2><div class="stack">'+people.map(n=>{const c=segs.filter(s=>s.who===n&&upcoming(s)).length;
-        return '<div class="card line"><span class="person">'+av(n)+'<strong>'+esc(n)+'</strong></span><span class="small">'+(c?c+(c===1?' Dienst':' Dienste'):'kein Dienst')+'</span></div>';}).join('')+'</div>';
+        return '<div class="card line"><span class="person">'+av(n)+'<strong>'+esc(n)+'</strong></span><span class="small">'+(c?c+(c===1?' Dienst':' Dienste'):'kein Dienst')+'</span></div>';}).join('')+'</div>'+demoSwitch();
   }
   const mine=segs.filter(s=>s.who===S.me&&upcoming(s)), asked=openSegs().filter(s=>s.cands.includes(S.me));
   let h='<div><h1 class="hello">Meine Dienste</h1><p class="sub">'+esc(S.me)+'</p></div>';
   h+=mine.length?'<div class="stack">'+mine.map(segCardMine).join('')+'</div>':'<div class="card"><p>Du bist derzeit für keinen Dienst eingetragen.</p><button class="btn" data-a="go" data-v="offen">Offene Dienste ansehen</button></div>';
   if(asked.length) h+='<h2>Gemeldet, noch nicht bestätigt</h2><div class="stack">'+asked.map(openCard).join('')+'</div>';
-  return h;}
+  return h+demoSwitch();}
 
+const demoSwitch=()=>'<div class="demo2"><p class="small">Nur zur Vorführung: Ansicht wechseln</p><div class="seg"><button data-a="pick" data-n="Robert Schwaiger" aria-pressed="'+!isCoord()+'">Als Fahrer</button><button data-a="pick" data-n="'+COORD+'" aria-pressed="'+isCoord()+'">Als Peggy</button></div></div>';
 function vWer(){
   return '<div><h1 class="hello">Wer bist du?</h1><p class="sub">Tippe auf deinen Namen. Das musst du nur einmal machen.</p></div><div class="names">'
    +people.map(n=>'<button class="btn ghost" data-a="pick" data-n="'+esc(n)+'">'+av(n)+esc(n)+'</button>').join('')+'</div>';}
@@ -439,23 +448,24 @@ function render(focus){
   const n=openSegs().length, tabs=[['heute','Kalender'],['offen','Offen'],['ich',isCoord()?'Team':'Meine']];
   nav.innerHTML=S.view==='wer'?'':tabs.map(t=>'<button data-a="go" data-v="'+t[0]+'"'+(S.view===t[0]?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[t[0]]+'</svg>'+t[1]
     +(t[0]==='offen'&&n?'<span class="badge" aria-label="'+n+' offen">'+n+'</span>':'')+'</button>').join('');
-  demoRow.innerHTML='<button data-a="pick" data-n="Robert Schwaiger" aria-pressed="'+(S.me!==COORD&&S.view!=='wer')+'">Als Fahrer</button>'
-   +'<button data-a="pick" data-n="'+COORD+'" aria-pressed="'+(isCoord()&&S.view!=='wer')+'">Als Peggy</button>';
   if(focus){window.scrollTo(0,0);main.style.animation='none';main.offsetWidth;main.style.animation='';main.focus({preventScroll:true});}
   segs.forEach(s=>s.fresh=false);}
 
 /* ---------- Dialog und Rückmeldung ---------- */
 let lastFocus=null;
-function sheet(html){lastFocus=document.activeElement;
+const appEl=document.querySelector('.app');
+function clearLayer(){layer.innerHTML='';appEl.inert=false;nav.inert=false;}
+function sheet(html){if(!layer.innerHTML)lastFocus=document.activeElement;appEl.inert=true;nav.inert=true;
   layer.innerHTML='<div class="veil" data-a="close"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">'+html+'</div></div>';
   layer.querySelector('button').focus();}
-function closeSheet(){layer.innerHTML='';if(lastFocus&&document.contains(lastFocus))lastFocus.focus();}
+function closeSheet(){clearLayer();if(lastFocus&&document.contains(lastFocus))lastFocus.focus();}
 function ask(title,text,yes,fn,cls){sheet('<h3 id="sh">'+title+'</h3><p>'+text+'</p><button class="btn '+(cls||'')+'" data-a="yes">'+yes+'</button><button class="btn quiet" data-a="close">Zurück</button>');pending=fn;}
 let pending=null,tt=null;
-function toast(msg){clearTimeout(tt);const old=document.querySelector('.toast');if(old)old.remove();
+function toast(msg,drive){clearTimeout(tt);const old=document.querySelector('.toast');if(old)old.remove();
   const t=document.createElement('div');t.className='toast';
-  t.innerHTML='<svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#D8F0E3"/><path d="M9.5 17.5l5 5L24.5 12.5" stroke="#0C5A3F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>'+msg+'</span>';
-  document.body.appendChild(t);live.textContent=msg;tt=setTimeout(()=>t.remove(),4200);}
+  t.innerHTML=(drive?'<span class="lane">'+van(BRAND,'x')+'</span>'
+   :'<svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#D8F0E3"/><path d="M9.5 17.5l5 5L24.5 12.5" stroke="#0C5A3F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')+'<span>'+msg+'</span>';
+  document.body.appendChild(t);live.textContent=msg;tt=setTimeout(()=>t.remove(),6500);}
 const where=s=>ROUTES[s.r].name+', '+when(s);
 function dayRow(s,solo){
   const me=s.who===S.me, open=!s.who, can=upcoming(s);
@@ -474,18 +484,18 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]');if(!el)return;
   const A=el.dataset.a, s=segs.find(x=>x.id===el.dataset.id);
   if(A==='close'){if(el.classList.contains('veil')&&e.target!==el)return;closeSheet();}
-  else if(A==='yes'){const f=pending;pending=null;layer.innerHTML='';f&&f();}
-  else if(A==='go'){layer.innerHTML='';S.view=el.dataset.v;render(true);}
+  else if(A==='yes'){const f=pending;pending=null;clearLayer();f&&f();}
+  else if(A==='go'){clearLayer();S.view=el.dataset.v;render(true);}
   else if(A==='wk'){S.wk+=+el.dataset.d;render();}
   else if(A==='mon'){S.mon+=+el.dataset.d;render();}
   else if(A==='cal'){S.cal=el.dataset.v;render();}
   else if(A==='cell'){sheet('<h3 id="sh">'+ROUTES[s.r].name+'</h3><p>'+when(s)+'</p>'+dayRow(s,true)+'<button class="btn quiet" data-a="close">Schließen</button>');}
   else if(A==='day'){const n=+el.dataset.n;sheet('<h3 id="sh">'+DLONG[n%7]+', '+dm(n)+'</h3>'+RK.map(r=>dayRow(segAt(r,n))).join('')+'<button class="btn quiet" data-a="close">Schließen</button>');}
   else if(A==='who'){S.view='wer';render(true);}
-  else if(A==='pick'){const n=el.dataset.n;if(layer.innerHTML&&pickFor){const t=pickFor;pickFor=null;layer.innerHTML='';fix(t,n);return;}
+  else if(A==='pick'){const n=el.dataset.n;if(layer.innerHTML&&pickFor){const t=pickFor;pickFor=null;clearLayer();fix(t,n);return;}
     S.me=n;S.view='heute';render(true);toast('Du bist als '+esc(n)+' angemeldet.');}
   else if(A==='offer') ask('Kannst du fahren?','<strong>'+where(s)+'</strong><br>Peggy sieht deine Meldung und bestätigt, wer fährt.','Ja, ich kann fahren',()=>{
-    if(!s.cands.includes(S.me))s.cands.push(S.me);render();driveBy(s.r);toast('Danke, '+esc(first(S.me))+'! Peggy gibt dir Bescheid.');});
+    if(!s.cands.includes(S.me))s.cands.push(S.me);render();toast('Danke, '+esc(first(S.me))+'! Peggy gibt dir Bescheid.',true);});
   else if(A==='withdraw') ask('Meldung zurückziehen?','<strong>'+where(s)+'</strong>','Ja, zurückziehen',()=>{
     s.cands=s.cands.filter(n=>n!==S.me);render();toast('Deine Meldung ist zurückgezogen.');},'stop');
   else if(A==='cancel') ask('Kannst du wirklich nicht fahren?','<strong>'+where(s)+'</strong><br>Der Dienst wird für alle als offen angezeigt. Peggy sucht Ersatz.','Ja, ich kann nicht fahren',()=>{
@@ -496,14 +506,17 @@ document.addEventListener('click',e=>{
     try{navigator.clipboard.writeText('https://fahrplan.beispiel.at/einladung').then(ok,()=>toast('Den echten Link gibt es erst in der fertigen App.'));}catch(_){toast('Den echten Link gibt es erst in der fertigen App.');}}
 });
 let pickFor=null;
-function fix(s,n){s.who=n;s.cands=[];s.left=null;s.fresh=true;render();driveBy(s.r);toast(esc(first(n))+' fährt. Der Plan ist für alle aktuell.');}
+function fix(s,n){s.who=n;s.cands=[];s.left=null;s.fresh=true;render();toast(esc(first(n))+' fährt. Der Plan ist für alle aktuell.',true);}
 document.addEventListener('submit',e=>{e.preventDefault();
   if(e.target.id==='addForm'){const v=document.getElementById('newName').value.trim().replace(/\s+/g,' ');
     if(!v){toast('Bitte zuerst einen Namen eintippen.');return;}
     if(!people.includes(v)){people.push(v);people.sort((x,y)=>x.localeCompare(y,'de'));}
     render();toast(esc(v)+' ist jetzt im Team.');}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layer.innerHTML){pickFor=null;closeSheet();}});
-const main=document.getElementById('main'),nav=document.getElementById('nav'),layer=document.getElementById('layer'),live=document.getElementById('live'),demoRow=document.getElementById('demoRow');
+document.addEventListener('keydown',e=>{if(!layer.innerHTML)return;
+  if(e.key==='Escape'){pickFor=null;closeSheet();}
+  else if(e.key==='Tab'){const f=[...layer.querySelectorAll('button')];if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+const main=document.getElementById('main'),nav=document.getElementById('nav'),layer=document.getElementById('layer'),live=document.getElementById('live');
 render();
 </script>
 </body>
